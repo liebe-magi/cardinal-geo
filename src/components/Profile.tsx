@@ -2,6 +2,7 @@ import L from 'leaflet';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { cities } from '../cities';
+import { createBaseTileLayer } from '../lib/mapTileLayer';
 import { regionLabels, type Region } from '../lib/regions';
 import { fetchAllModeStats, fetchRatingRank, type ModeStats } from '../lib/supabaseApi';
 import { useAuthStore } from '../stores/authStore';
@@ -146,10 +147,7 @@ export function Profile() {
       maxBoundsViscosity: 1.0,
     }).setView([20, 0], 2);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-      noWrap: true,
-    }).addTo(map);
+    createBaseTileLayer().addTo(map);
 
     for (const cs of cityScores) {
       const color = getScoreColor(cs.score);
