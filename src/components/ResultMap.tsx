@@ -1,5 +1,6 @@
 import L from 'leaflet';
 import { useEffect, useRef } from 'react';
+import { createBaseTileLayer } from '../lib/mapTileLayer';
 import { useSettingsStore } from '../stores/settingsStore';
 import type { City } from '../types/city';
 
@@ -57,10 +58,7 @@ export function ResultMap({ cityA, cityB }: ResultMapProps) {
         maxBoundsViscosity: 1.0,
       }).setView([0, 0], 2);
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-        noWrap: true,
-      }).addTo(map);
+      createBaseTileLayer().addTo(map);
 
       const latlngA: [number, number] = [cityA.lat, cityA.lon];
       const latlngB: [number, number] = [cityB.lat, cityB.lon];

@@ -27,6 +27,9 @@ scripts/*_output.sql
 .env.local
 .env.*.local
 
+# Nix / direnv
+.direnv/
+
 # OS
 .DS_Store
 Thumbs.db

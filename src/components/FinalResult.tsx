@@ -1,6 +1,7 @@
 import L from 'leaflet';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { createBaseTileLayer } from '../lib/mapTileLayer';
 import { formatCoord, formatDirection } from '../lib/quiz';
 import { useAuthStore } from '../stores/authStore';
 import { useGameStore } from '../stores/gameStore';
@@ -101,10 +102,7 @@ export function FinalResult() {
             maxBoundsViscosity: 1.0,
           }).setView([0, 0], 2);
 
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-            noWrap: true,
-          }).addTo(accMap);
+          createBaseTileLayer().addTo(accMap);
 
           const latlngA: [number, number] = [q.cityA.lat, q.cityA.lon];
           const latlngB: [number, number] = [q.cityB.lat, q.cityB.lon];
